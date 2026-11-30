@@ -203,9 +203,3 @@ position = Vector2(2.018273, 2)
 scale = Vector2(0.24771588, 0.2579599)
 sprite_frames = SubResource("SpriteFrames_flqq7")
 animation = &"Walk front"
-
-[node name="Control" parent="." unique_id=51358746 instance=ExtResource("3_jyaa2")]
-offset_left = -576.0
-offset_top = -328.0
-offset_right = -576.0
-offset_bottom = -328.0
