@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cdgxxowwpxg47"]
 
 [ext_resource type="Script" uid="uid://bopo70gu85xmq" path="res://scripts/player_scripts/player.gd" id="1_4flbx"]
-[ext_resource type="PackedScene" uid="uid://c3fbxpbi35lj5" path="res://pause_menu.tscn" id="3_jyaa2"]
 [ext_resource type="Texture2D" uid="uid://0g0t127ng8ik" path="res://sprites/Spritesheets/Player Spritesheets/RoenOverworldSpritesheetAlpha.png" id="2_jcti8"]
+[ext_resource type="PackedScene" uid="uid://c3fbxpbi35lj5" path="res://pause_menu.tscn" id="3_jyaa2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q7die"]
 size = Vector2(2, 2)
@@ -192,7 +192,7 @@ script = ExtResource("1_4flbx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1100505522]
 position = Vector2(2, 2)
-scale = Vector2(1.8, 2)
+scale = Vector2(1.8, 2.05)
 shape = SubResource("RectangleShape2D_q7die")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1610835424]
@@ -205,6 +205,7 @@ sprite_frames = SubResource("SpriteFrames_flqq7")
 animation = &"Walk front"
 
 [node name="Control" parent="." unique_id=51358746 instance=ExtResource("3_jyaa2")]
+visible = false
 offset_left = -576.0
 offset_top = -328.0
 offset_right = -576.0

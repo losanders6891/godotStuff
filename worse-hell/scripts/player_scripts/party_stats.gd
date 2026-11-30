@@ -11,7 +11,7 @@ var mainCharacterAttacks = {
 }
 
 var party = {
-	 PartyMember.create()
+	 #PartyMember.create()
 }
 
 # target 0 = self, target 1 = enemy
