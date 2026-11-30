@@ -11,14 +11,14 @@ radius = 41.5271
 
 [node name="test_enemy" type="CharacterBody2D" unique_id=442742012]
 scale = Vector2(2, 2)
-collision_layer = 5
+collision_layer = 4
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_pnhpx")
 
 [node name="Sight" type="RayCast2D" parent="." unique_id=1144415551]
 position = Vector2(0, 2)
-target_position = Vector2(-6, 0)
+target_position = Vector2(-5, 0)
 collision_mask = 2
 hit_from_inside = true
 collide_with_areas = true
@@ -42,6 +42,9 @@ collision_mask = 2
 position = Vector2(2, 2)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_kmxma")
+
+[node name="EyeSight" type="RayCast2D" parent="." unique_id=1103346]
+position = Vector2(2, 2)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
