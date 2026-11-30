@@ -2,6 +2,7 @@ class_name EnemyOverworld extends CharacterBody2D
 
 @export_category("battle stats")
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var ray2player: RayCast2D = $EyeSight
 @export var offsetOfCollider:int = 10
 @export var health:int = 10
 @export var damage:int = 1
@@ -11,6 +12,7 @@ var is_alive = true
 var speed:int = 20
 var direction:int = 1
 var seePlayer:bool = false
+var lookPlayer:bool = false
 var player = null
 var xpAmount: float = 4.0
 ##note: this is hard coded right now, you may have to manually change it
@@ -33,14 +35,19 @@ func _process(delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	if not get_parent() is PathFollow2D:
 		if seePlayer and player != null:
-			#position += (player.position - position)/speed
-			var Endir = global_position.direction_to(player.global_position)
-			velocity = Endir * speed
+			ray2player.target_position = ray2player.to_local(player.global_position)
+			#Adjust the raycast2D in order to point directly to the middle of the player, not the top-left
+			if not ray2player.is_colliding():
+				var Endir = global_position.direction_to(player.global_position)
+				velocity = Endir * speed
 			
-			var tarAngle = global_position.angle_to_point(player.global_position) - deg_to_rad(180)
-			#rotation = lerp_angle(rotation, tarAngle, roSpeed * delta)
-			rotation = rotate_toward(rotation, tarAngle, roSpeed * _delta) 
+				var tarAngle = global_position.angle_to_point(player.global_position) - deg_to_rad(180)
+				#rotation = lerp_angle(rotation, tarAngle, roSpeed * delta)
+				rotation = rotate_toward(rotation, tarAngle, roSpeed * _delta) 
 			
+			
+			else:
+				velocity = Vector2.ZERO
 		else:
 			velocity = Vector2.ZERO
 		move_and_slide()
