@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c3fbxpbi35lj5"]
 
-[ext_resource type="Script" uid="uid://bgd8v81ti6fs5" path="res://pause_menu.gd" id="1_05uyy"]
+[ext_resource type="Script" uid="uid://bgd8v81ti6fs5" path="res://scripts/ui_scripts/menu_ui_scripts/pause_menu.gd" id="1_05uyy"]
 [ext_resource type="Script" uid="uid://dn03g2k0c120b" path="res://scripts/ui_scripts/menu_ui_scripts/quit.gd" id="1_hdmo1"]
-[ext_resource type="Script" uid="uid://r5jva5waaq8h" path="res://resume.gd" id="1_nwcfo"]
+[ext_resource type="Script" uid="uid://r5jva5waaq8h" path="res://scripts/ui_scripts/menu_ui_scripts/resume.gd" id="1_nwcfo"]
 
 [node name="Control" type="Control" unique_id=51358746]
 process_mode = 3

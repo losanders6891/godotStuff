@@ -15,6 +15,12 @@ func _button_pressed():
 	elif properties["target"] == 1:
 		EnemyStats.enemyOneStats["Health"] += properties["damage"]
 		BattleLogue.currentText = "Your " + properties["name"] + " dealt " + str(abs(properties["damage"])) + " damage."
+	PartyStats.playerInventory.remove_at(properties["pos"])
+	PartyStats.item_pos -= 1
+	for i in PartyStats.playerInventory:
+		if i["pos"] > properties["pos"]:
+			i["pos"] -= 1
+			print(i["pos"])
 	queue_free()
 	BattleFuncs._is_dead();
 	await(BattleFuncs._enemy_turn())
