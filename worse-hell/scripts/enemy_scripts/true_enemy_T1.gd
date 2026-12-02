@@ -10,7 +10,7 @@ class_name EnemyOverworld extends CharacterBody2D
 var roSpeed: float = 5.0
 var is_alive = true
 var speed:int = 20
-var direction:int = 1
+var direction:Vector2
 var seePlayer:bool = false
 var lookPlayer:bool = false
 var player = null
@@ -27,6 +27,9 @@ func _ready() -> void:
 		free()
 	if seePlayer:
 		position += (player.position - position)/speed
+		
+	direction = decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
+	
 func _process(delta: float) -> void:
 	if get_parent() is PathFollow2D:
 		speed = 20
@@ -47,9 +50,11 @@ func _physics_process(_delta: float) -> void:
 			
 			
 			else:
-				velocity = Vector2.ZERO
+				#velocity = Vector2.ZERO
+				moveRandom(_delta)
 		else:
-			velocity = Vector2.ZERO
+			#velocity = Vector2.ZERO
+			moveRandom(_delta)
 		move_and_slide()
 		
 		# New fun stuff that will be implemented when ZG finishes his stats for the party memeber
@@ -59,7 +64,10 @@ func _physics_process(_delta: float) -> void:
 #func bestowXP():
 	#if EnemyStats.enemyOneStats["Health"] <= 0:
 		
-
+func moveRandom(delta):
+	if !seePlayer:
+		velocity = direction * speed
+	move_and_slide()
 
 func save():
 	var save_dict = {
@@ -86,4 +94,13 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(_body: Node2D) -> void:
 	player = null
 	seePlayer = false
+	
+func _on_search_direction_time_timeout() -> void:
+	$SearchDirectionTime.wait_time = decideTime([0.5, 0.75, 1.0])
+	if seePlayer == false:
+		direction = decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
+	
+func decideTime(array):
+	array.shuffle()
+	return array.front()
 	
