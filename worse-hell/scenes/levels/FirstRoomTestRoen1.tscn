@@ -256,7 +256,7 @@ movespeed = 164
 acceleration = 800
 deceleration = 750
 
-[node name="Control" parent="player" unique_id=51358746 instance=ExtResource("4_48smr")]
+[node name="menu" parent="player" unique_id=51358746 instance=ExtResource("4_48smr")]
 offset_left = 1.6949158
 offset_right = 1.6949158
 offset_transform_enabled = false
