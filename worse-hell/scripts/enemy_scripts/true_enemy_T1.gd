@@ -1,12 +1,19 @@
 class_name EnemyOverworld extends CharacterBody2D
 
+#INFO:
+#HOW TO CREATE AN ENCOUNTER:
+#EDIT THE NODE INSTANCE'S BATTLE STATS
+#ADD A DICTIONARY FOR EACH ENEMY IN THE ENCOUNTER
+#ADD STRING KEYS WITH "attack", "speed", "name", "sprite" VALUES IN EACH DICTIONARY
+#ATTACK IS INT
+#SPEED IS INT
+#NAME IS STRING
+#SPRITE IS path name?
 @export_category("battle stats")
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var ray2player: RayCast2D = $EyeSight
 @export var offsetOfCollider:int = 10
-@export var health:int = 10
-@export var damage:int = 1
-@export var ename:String = "w"
+@export var enemies:Array
 var roSpeed: float = 5.0
 var is_alive = true
 var speed:int = 20
@@ -71,9 +78,7 @@ func save():
 		"scale_y":scale.y,
 		"rot": rotation,
 		"is_alive" : is_alive,
-		"ename": ename,
-		"damage": damage,
-		"health": health
+		"enemies": enemies
 		}
 	return save_dict
 

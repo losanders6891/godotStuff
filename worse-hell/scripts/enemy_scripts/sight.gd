@@ -5,9 +5,7 @@ func _process(_delta: float) -> void:
 	if is_colliding():
 		if get_parent().is_alive == true:
 			#sets the battle scene stats and then starts the battle. be sure to add any variables to the enemy stats global as well
-			EnemyStats.enemyOneStats["Health"]= get_parent().health
-			EnemyStats.enemyOneStats["Damage"] = get_parent().damage
-			EnemyStats.enemyOneStats["Name"] = get_parent().ename
+			EnemyStats.enemies = get_parent().enemies
 			get_parent().is_alive = false
 			
 			#causes strange errpr where node paths are wrong

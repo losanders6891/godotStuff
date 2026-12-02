@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://20pdpk14rdlh"]
 
-[ext_resource type="Script" uid="uid://g4je06adtubb" path="res://scripts/ui_scripts/battle_ui_scripts/player_hp.gd" id="1_dn72j"]
-[ext_resource type="Script" uid="uid://eutd2h4ffcig" path="res://scripts/ui_scripts/battle_ui_scripts/enemy_hp.gd" id="2_th188"]
 [ext_resource type="Texture2D" uid="uid://clpxodo5xb84p" path="res://sprites/Spritesheets/the.png" id="3_a12nh"]
 [ext_resource type="Script" uid="uid://3ji41pcvw8te" path="res://scripts/ui_scripts/battle_ui_scripts/attackButton.gd" id="4_a12nh"]
 [ext_resource type="Script" uid="uid://cgwbwhq7cod0k" path="res://scripts/ui_scripts/battle_ui_scripts/fight.gd" id="4_lpir7"]
 [ext_resource type="Script" uid="uid://bst1k2hxsatvq" path="res://scripts/ui_scripts/battle_ui_scripts/itemaction.gd" id="5_4k1nj"]
 [ext_resource type="PackedScene" uid="uid://28r1bylkjf4y" path="res://scenes/uiscenes/InventoryUI.tscn" id="7_4k1nj"]
+[ext_resource type="Texture2D" uid="uid://bwwwti6qplufy" path="res://sprites/Spritesheets/Sprite-0001.png" id="8_52ndu"]
 [ext_resource type="Script" uid="uid://c8h75oa34bhcm" path="res://scripts/ui_scripts/battle_ui_scripts/battledialogue.gd" id="8_c6bfc"]
 [ext_resource type="Script" uid="uid://cq12c7pcatdb2" path="res://scripts/ui_scripts/battle_ui_scripts/gui_manager.gd" id="9_52ndu"]
 
@@ -291,30 +290,26 @@ animations = [{
 "speed": 120.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya5rv"]
+atlas = ExtResource("8_52ndu")
+region = Rect2(1, 7, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuhv2"]
+atlas = ExtResource("8_52ndu")
+region = Rect2(1, 7, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60k2v"]
+atlas = ExtResource("8_52ndu")
+region = Rect2(1, 7, 15, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo75r"]
+atlas = ExtResource("8_52ndu")
+region = Rect2(1, 7, 15, 25)
+
 [node name="Battle" type="Node2D" unique_id=1539072574]
-
-[node name="placeholder sprite" type="Polygon2D" parent="." unique_id=1343471604]
-position = Vector2(-188, -164)
-scale = Vector2(168, 82.99999)
-color = Color(0.4337425, 0.715358, 0.21242413, 1)
-polygon = PackedVector2Array(0.5, 0, 0.5, 0, 1, 1, 1, 1, 0.5, 2, 0, 1)
-
-[node name="placeholder enemy sprite" type="Polygon2D" parent="." unique_id=949498892]
-position = Vector2(499.00003, -159.00002)
-scale = Vector2(168, 77.058)
-color = Color(0.7543032, 0.15030897, 1.92523e-07, 1)
-polygon = PackedVector2Array(0.5, 0, 0.5, 0.5, 1, 1, 0.5, 1.5, 0.5, 2, 0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=646826986]
 position = Vector2(215, 36)
-
-[node name="playerHP" type="Label" parent="." unique_id=854838030]
-offset_left = -176.0
-offset_top = 14.0
-offset_right = -29.0
-offset_bottom = 37.0
-text = "player health here"
-script = ExtResource("1_dn72j")
 
 [node name="heavySphere" type="AnimatedSprite2D" parent="." unique_id=1366519587]
 position = Vector2(740, -251)
@@ -323,14 +318,6 @@ scale = Vector2(-0.20604862, 0.2026757)
 sprite_frames = SubResource("SpriteFrames_bvuqh")
 autoplay = "default"
 frame_progress = 0.7727623
-
-[node name="enemyHP" type="Label" parent="." unique_id=1032526562]
-offset_left = 532.0
-offset_top = 12.0
-offset_right = 654.0
-offset_bottom = 43.0
-text = "enemy health"
-script = ExtResource("2_th188")
 
 [node name="BattleOptions" type="GridContainer" parent="." unique_id=1285634185]
 visible = false
@@ -409,3 +396,50 @@ script = ExtResource("9_52ndu")
 invGUI = NodePath("../inventorypopup")
 battleOptionsGUI = NodePath("../BattleOptions")
 attackOptionsGUI = NodePath("../AttackOptions")
+
+[node name="frontparty1" type="TextureRect" parent="." unique_id=1938295497]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(150, 150)
+offset_left = -174.0
+offset_top = -60.0
+offset_right = -24.0
+offset_bottom = 90.0
+texture = SubResource("AtlasTexture_ya5rv")
+stretch_mode = 4
+
+[node name="frontparty2" type="TextureRect" parent="." unique_id=1772656376]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(150, 150)
+offset_left = -174.0
+offset_top = -257.0
+offset_right = -24.0
+offset_bottom = -107.0
+texture = SubResource("AtlasTexture_uuhv2")
+stretch_mode = 4
+
+[node name="backparty1" type="TextureRect" parent="." unique_id=643653884]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(150, 150)
+offset_left = -348.0
+offset_top = -256.0
+offset_right = -198.0
+offset_bottom = -106.0
+texture = SubResource("AtlasTexture_60k2v")
+stretch_mode = 4
+
+[node name="backparty2" type="TextureRect" parent="." unique_id=1766720310]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(150, 150)
+offset_left = -348.0
+offset_top = -59.0
+offset_right = -198.0
+offset_bottom = 91.0
+texture = SubResource("AtlasTexture_uo75r")
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=620141011]
+offset_left = 100.0
+offset_top = 1.0
+offset_right = 225.0
+offset_bottom = 126.0
+scale = Vector2(0.9974205, 1.0101507)

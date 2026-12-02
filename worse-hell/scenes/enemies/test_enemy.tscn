@@ -15,6 +15,21 @@ collision_layer = 4
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_pnhpx")
+enemies = [{
+"attack": 4,
+"name": "jimbo",
+"speed": 2
+}, {
+"attack": 2,
+"name": "jombo",
+"speed": 10,
+"sprite": "res://sprites/misc/placehold.png"
+}, {
+"attack": 1,
+"name": "jambo",
+"speed": 1,
+"sprite": "res://sprites/misc/placehold.png"
+}]
 
 [node name="Sight" type="RayCast2D" parent="." unique_id=1144415551]
 position = Vector2(0, 2)
