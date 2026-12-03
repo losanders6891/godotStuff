@@ -95,16 +95,24 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	player = body
 	seePlayer = true
 
-
 func _on_area_2d_body_exited(_body: Node2D) -> void:
 	player = null
 	seePlayer = false
 	
-func _on_search_direction_time_timeout() -> void:
+func _on_search_direction_time_timeout(delta) -> void:
 	$SearchDirectionTime.wait_time = decideTime([0.5, 0.75, 1.0])
 	if seePlayer == false:
 		direction = decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
 	
+	#if direction == decideTime([Vector2.RIGHT]) :
+		#rotation = rotate_toward(rotation, 0.0, roSpeed * delta)
+	#elif direction == decideTime([Vector2.LEFT]) :
+		#rotation = rotate_toward(rotation, 180.0, roSpeed * delta)
+	#elif direction == decideTime([Vector2.UP]) :
+		#rotation = rotate_toward(rotation, 90.0, roSpeed * delta)
+	#elif direction == decideTime([Vector2.DOWN]) :
+		#rotation = rotate_toward(rotation, 270.0, roSpeed * delta)
+		
 func decideTime(array):
 	array.shuffle()
 	return array.front()
