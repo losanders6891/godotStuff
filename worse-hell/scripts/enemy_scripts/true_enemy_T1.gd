@@ -99,11 +99,11 @@ func _on_area_2d_body_exited(_body: Node2D) -> void:
 	player = null
 	seePlayer = false
 	
-func _on_search_direction_time_timeout(delta) -> void:
+func _on_search_direction_time_timeout() -> void:
 	$SearchDirectionTime.wait_time = decideTime([0.5, 0.75, 1.0])
 	if seePlayer == false:
 		direction = decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
-	
+	#Need delta, although delta causes a bug
 	#if direction == decideTime([Vector2.RIGHT]) :
 		#rotation = rotate_toward(rotation, 0.0, roSpeed * delta)
 	#elif direction == decideTime([Vector2.LEFT]) :
