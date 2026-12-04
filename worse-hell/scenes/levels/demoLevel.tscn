@@ -34,7 +34,6 @@ rotation = 3.1415925
 [node name="test_enemy" parent="Node2D/Path2D/PathFollow2D" unique_id=442742012 groups=["Persist"] instance=ExtResource("1_5vcdo")]
 position = Vector2(6.972592e-13, -7.6293945e-06)
 rotation = 3.1415927
-ename = "John"
 
 [node name="test_enemy" parent="." unique_id=566103380 groups=["Persist"] instance=ExtResource("1_5vcdo")]
 position = Vector2(80, 64)

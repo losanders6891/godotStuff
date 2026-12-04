@@ -3,10 +3,12 @@ class_name AttackButton extends Button
 
 
 func _ready() -> void:
-	pressed.connect(_button_pressed)
+	pressed.connect(_basic_attack)
 
 
-func _button_pressed():
+func _basic_attack():
+	#TODO: incorporate the enemy targetting system
+	#also make attack damage correlate with what party member is attacking
 	EnemyStats.enemyOneStats["Health"]-= PartyStats.mainCharacterAttacks[attack]
 	BattleLogue.currentText = "You dealt " + str(PartyStats.mainCharacterAttacks[attack]) + " damage."
 	BattleFuncs._is_dead();

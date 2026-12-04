@@ -7,7 +7,7 @@ var attack: int;
 var mpName: String;
 var className: String;
 var charName: String;
-var abilities: Dictionary;
+var abilities: Array;
 
 var exp = 0;
 var level = 1;

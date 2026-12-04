@@ -1,7 +1,10 @@
 extends Node
 
-var party = [
-	
+var party = [ #hp, spd, mp, atk, #mananame, name, abilities/spells
+	PartyMember.create(10, 2, 10, 3, "Inspiration", "Zane", []),
+	PartyMember.create(15, 5, 5, 6, "Roenality", "Roen", []),
+	PartyMember.create(8, 4, 15, 2, "Mana", "Louie", []),
+	PartyMember.create(20, 3, 7, 5, "Resolve", "Rhett", [])
 ]
 
 var mainCharacterStats = {

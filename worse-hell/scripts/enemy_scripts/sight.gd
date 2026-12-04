@@ -6,6 +6,7 @@ func _process(_delta: float) -> void:
 		if get_parent().is_alive == true:
 			#sets the battle scene stats and then starts the battle. be sure to add any variables to the enemy stats global as well
 			EnemyStats.enemies = get_parent().enemies
+			BattleFuncs._turn_order()
 			get_parent().is_alive = false
 			
 			#causes strange errpr where node paths are wrong
