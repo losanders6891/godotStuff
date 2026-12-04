@@ -28,4 +28,4 @@ func _button_pressed():
 		await(BattleFuncs._enemy_turn())
 		BattleFuncs._is_dead();
 	elif overworld == true && is_paused == true:
-		pass
+		print("pressed")

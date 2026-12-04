@@ -265,6 +265,7 @@ scale = Vector2(0.4, 0.4)
 offset_transform_enabled = false
 
 [node name="world_inventory" parent="player" unique_id=1015279491 instance=ExtResource("5_ox3rx")]
+visible = false
 
 [node name="test_enemy" parent="." unique_id=442742012 groups=["Persist"] instance=ExtResource("5_c3biy")]
 position = Vector2(83.999954, -32.000004)

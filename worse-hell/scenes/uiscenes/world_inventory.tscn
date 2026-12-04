@@ -5,6 +5,7 @@
 
 [node name="world_inventory" type="Control" unique_id=1015279491]
 process_mode = 3
+custom_minimum_size = Vector2(1000, 1000)
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -17,10 +18,14 @@ script = ExtResource("1_pnbep")
 metadata/_custom_type_script = "uid://bgd8v81ti6fs5"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=29040887]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(0.8, 0.6)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HFlowContainer" type="HFlowContainer" parent="ScrollContainer" unique_id=1338025730]
 layout_mode = 2
