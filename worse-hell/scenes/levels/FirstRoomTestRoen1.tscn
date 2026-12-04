@@ -291,5 +291,12 @@ rotation = 3.1415925
 rotation = 3.1415927
 scale = Vector2(5, 5)
 
+[node name="FreeRoamEnemyBorder" type="StaticBody2D" parent="." unique_id=1795845527]
+collision_layer = 4
+collision_mask = 4
+
+[node name="FREBpolygon1" type="CollisionPolygon2D" parent="FreeRoamEnemyBorder" unique_id=762126124]
+polygon = PackedVector2Array(-152, -56, -152, 64, 144, 64, 144, -56, -152, -56, -152, -88, 152, -88, 160, 64, 152, 80, -152, 80, -168, 0)
+
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
