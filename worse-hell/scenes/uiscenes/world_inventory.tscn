@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://dgg8pbh1jkyat"]
 
-[ext_resource type="Script" uid="uid://c7fb5k7b7ltq0" path="res://scenes/uiscenes/world_inventory.gd" id="1_pnbep"]
+[ext_resource type="Script" uid="uid://c7fb5k7b7ltq0" path="res://scripts/ui_scripts/menu_ui_scripts/world_inventory.gd" id="1_pnbep"]
 [ext_resource type="Script" uid="uid://bys42fhckenlo" path="res://scripts/ui_scripts/menu_ui_scripts/Overworld_Inventory.gd" id="2_ta7uq"]
 
 [node name="world_inventory" type="Control" unique_id=1015279491]
+process_mode = 3
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_pnbep")
 metadata/_custom_type_script = "uid://bgd8v81ti6fs5"
 
@@ -15,6 +20,7 @@ metadata/_custom_type_script = "uid://bgd8v81ti6fs5"
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+scale = Vector2(0.8, 0.6)
 
 [node name="HFlowContainer" type="HFlowContainer" parent="ScrollContainer" unique_id=1338025730]
 layout_mode = 2
