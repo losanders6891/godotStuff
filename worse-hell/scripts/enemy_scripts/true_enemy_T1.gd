@@ -74,7 +74,15 @@ func _physics_process(_delta: float) -> void:
 func moveRandom(delta):
 	if !seePlayer:
 		velocity = direction * speed
-	move_and_slide()
+		var TargetEAngle = direction.angle() - PI
+		rotation = rotate_toward(rotation, TargetEAngle, roSpeed * delta)
+		if $Sight.is_colliding():
+				direction = decideTime(Vector2.LEFT)
+			#elif direction == decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN]):
+				#direction = decideTime(Vector2.RIGHT)
+	else :
+		velocity = Vector2.ZERO
+	#move_and_slide()
 
 func save():
 	var save_dict = {
@@ -95,16 +103,15 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	player = body
 	seePlayer = true
 
-
 func _on_area_2d_body_exited(_body: Node2D) -> void:
 	player = null
 	seePlayer = false
 	
 func _on_search_direction_time_timeout() -> void:
-	$SearchDirectionTime.wait_time = decideTime([0.5, 0.75, 1.0])
-	if seePlayer == false:
+	$SearchDirectionTime.wait_time = decideTime([1.5, 2.0, 2.5])
+	if not seePlayer:
 		direction = decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
-	
+		
 func decideTime(array):
 	array.shuffle()
 	return array.front()
