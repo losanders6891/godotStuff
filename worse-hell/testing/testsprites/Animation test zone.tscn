@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dlrum2uav6lew"]
+
+[ext_resource type="Texture2D" uid="uid://cmaslmgo68mhk" path="res://sprites/Spritesheets/Player Spritesheets/ZANESPRITE.png" id="1_eyb2e"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yeca1"]
+load_path = "res://.godot/imported/ZANESPRITE.png-98c3b70fd47688c2fed5a6df549b10bd.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8prhv"]
+atlas = SubResource("CompressedTexture2D_yeca1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5t51"]
+atlas = SubResource("CompressedTexture2D_yeca1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erwjd"]
+atlas = ExtResource("1_eyb2e")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rpall"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8prhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5t51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erwjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5t51")
+}],
+"loop": 1,
+"name": &"Walk front",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AnimationTestZone" type="Node2D" unique_id=1890409160]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=254584909]
+sprite_frames = SubResource("SpriteFrames_rpall")
+animation = &"Walk front"
+frame_progress = 0.17691736
