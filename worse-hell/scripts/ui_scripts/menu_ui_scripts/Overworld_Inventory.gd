@@ -1,8 +1,28 @@
 extends HFlowContainer
-
+var current_inv = []
 const itembutton = preload("res://scenes/uiscenes/ItemButton.tscn")
+var paused = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	update()
+#TODO 
+func sort():
+	pass
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("inventory"):
+		update()
+		pause(!paused)
+		
+
+
+
+func pause(a : bool):
+	for i in get_children():
+		if i.has_method("pause"):
+			i.pause(a)
+func update():
+	current_inv = PartyStats.playerInventory
 	for i in PartyStats.playerInventory:
 		var item = itembutton.instantiate();
 		item.custom_maximum_size = Vector2(150, 100)
@@ -10,10 +30,6 @@ func _ready() -> void:
 		add_child(item);
 		item.owner = get_tree().edited_scene_root;
 		item.properties = i
+		i.is_paused = false
+		i.overworld = true
 	
-#TODO 
-func sort():
-	pass
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://uys1volfo3kp" path="res://sprites/Spritesheets/pixil-frame-0 (2).png" id="3_c3biy"]
 [ext_resource type="PackedScene" uid="uid://c3fbxpbi35lj5" path="res://scenes/uiscenes/pause_menu.tscn" id="4_48smr"]
 [ext_resource type="PackedScene" uid="uid://x84ky6xdh74v" path="res://scenes/enemies/test_enemy.tscn" id="5_c3biy"]
+[ext_resource type="PackedScene" uid="uid://dgg8pbh1jkyat" path="res://scenes/uiscenes/world_inventory.tscn" id="5_ox3rx"]
 [ext_resource type="Script" uid="uid://dt6gdq7o67idr" path="res://scripts/level_scripts/mandellroom/mandoor.gd" id="7_ox3rx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_48smr"]
@@ -263,6 +264,9 @@ offset_right = 1.6949158
 scale = Vector2(0.4, 0.4)
 offset_transform_enabled = false
 
+[node name="world_inventory" parent="player" unique_id=1015279491 instance=ExtResource("5_ox3rx")]
+visible = false
+
 [node name="test_enemy" parent="." unique_id=442742012 groups=["Persist"] instance=ExtResource("5_c3biy")]
 position = Vector2(83.999954, -32.000004)
 scale = Vector2(5, 5)
@@ -287,6 +291,13 @@ rotation = 3.1415925
 [node name="test_enemy2path" parent="Node2D/Path2D/PathFollow2D" unique_id=1960917553 groups=["Persist"] instance=ExtResource("5_c3biy")]
 rotation = 3.1415927
 scale = Vector2(5, 5)
+
+[node name="FreeRoamEnemyBorder" type="StaticBody2D" parent="." unique_id=1795845527]
+collision_layer = 4
+collision_mask = 4
+
+[node name="FREBpolygon1" type="CollisionPolygon2D" parent="FreeRoamEnemyBorder" unique_id=762126124]
+polygon = PackedVector2Array(-152, -56, -152, 64, 144, 64, 144, -56, -152, -56, -152, -88, 152, -88, 160, 64, 152, 80, -152, 80, -168, 0)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
