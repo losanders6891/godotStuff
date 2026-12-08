@@ -46,6 +46,7 @@ func _physics_process(_delta: float) -> void:
 	if not get_parent() is PathFollow2D:
 		if seePlayer and player != null:
 			ray2player.target_position = ray2player.to_local(player.global_position)
+			ray2player.force_raycast_update()
 			#Adjust the raycast2D in order to point directly to the middle of the player, not the top-left
 			if not ray2player.is_colliding():
 				var Endir = global_position.direction_to(player.global_position)
@@ -54,13 +55,9 @@ func _physics_process(_delta: float) -> void:
 				var tarAngle = global_position.angle_to_point(player.global_position) - deg_to_rad(180)
 				#rotation = lerp_angle(rotation, tarAngle, roSpeed * delta)
 				rotation = rotate_toward(rotation, tarAngle, roSpeed * _delta) 
-			
-			
 			else:
-				#velocity = Vector2.ZERO
 				moveRandom(_delta)
 		else:
-			#velocity = Vector2.ZERO
 			moveRandom(_delta)
 		move_and_slide()
 		
@@ -72,16 +69,21 @@ func _physics_process(_delta: float) -> void:
 	#if EnemyStats.enemyOneStats["Health"] <= 0:
 		
 func moveRandom(delta):
+	if $DepthPerception.is_colliding():
+		var collider = $DepthPerception.get_collider()
+		if collider is StaticBody2D :
+			var turnThyAngles = [PI / 2, -PI / 2]
+			direction = direction.rotated(decideTime(turnThyAngles)).round()
+			$DepthPerception.force_raycast_update()
+		
 	if !seePlayer:
 		velocity = direction * speed
 		var TargetEAngle = direction.angle() - PI
 		rotation = rotate_toward(rotation, TargetEAngle, roSpeed * delta)
-		if $Sight.is_colliding():
-				direction = decideTime(Vector2.LEFT)
 			#elif direction == decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN]):
 				#direction = decideTime(Vector2.RIGHT)
-	else :
-		velocity = Vector2.ZERO
+	#else :
+		#velocity = Vector2.ZERO
 	#move_and_slide()
 
 func save():
