@@ -6,7 +6,7 @@ var overworld = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pressed.connect(_button_pressed)
-
+	print("created")
 
 func _button_pressed():
 	if is_paused == true && overworld == false:

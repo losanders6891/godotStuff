@@ -11,8 +11,9 @@ func sort():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("inventory"):
-		update()
 		pause(!paused)
+		paused = !paused
+		print(paused)
 		
 
 
@@ -22,10 +23,8 @@ func pause(a : bool):
 		if i.has_method("pause"):
 			i.pause(a)
 func update():
-	current_inv = PartyStats.playerInventory
 	for i in PartyStats.playerInventory:
 		var item = itembutton.instantiate();
-		item.custom_maximum_size = Vector2(150, 100)
 		item.text = i["name"]
 		add_child(item);
 		item.owner = get_tree().edited_scene_root;

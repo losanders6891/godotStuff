@@ -12,39 +12,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 script = ExtResource("1_05uyy")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1555008270]
-custom_maximum_size = Vector2(200, 300)
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=516438630]
 layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
-scale = Vector2(0.5, 0.5)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="AspectRatioContainer" unique_id=1555008270]
+custom_maximum_size = Vector2(200, 300)
+layout_mode = 2
 use_top_left = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1402222482]
+[node name="VBoxContainer" type="VBoxContainer" parent="AspectRatioContainer/CenterContainer" unique_id=1402222482]
 custom_maximum_size = Vector2(105, 400)
 layout_mode = 2
 offset_transform_position = Vector2(0, -80)
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1085587234]
+[node name="Label" type="Label" parent="AspectRatioContainer/CenterContainer/VBoxContainer" unique_id=1085587234]
 layout_mode = 2
 text = "game paused"
 
-[node name="resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=427409719]
+[node name="resume" type="Button" parent="AspectRatioContainer/CenterContainer/VBoxContainer" unique_id=427409719]
 layout_mode = 2
 text = "resume"
 script = ExtResource("1_nwcfo")
 
-[node name="settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1240091672]
+[node name="settings" type="Button" parent="AspectRatioContainer/CenterContainer/VBoxContainer" unique_id=1240091672]
 layout_mode = 2
 text = "settings"
 
-[node name="quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=96536887]
+[node name="quit" type="Button" parent="AspectRatioContainer/CenterContainer/VBoxContainer" unique_id=96536887]
 layout_mode = 2
 text = "quit"
 script = ExtResource("1_hdmo1")
 
-[node name="settings_container" type="VBoxContainer" parent="CenterContainer" unique_id=1639924850]
+[node name="settings_container" type="VBoxContainer" parent="AspectRatioContainer/CenterContainer" unique_id=1639924850]
 layout_mode = 2
