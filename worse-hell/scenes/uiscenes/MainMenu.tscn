@@ -42,6 +42,13 @@ label_settings = SubResource("LabelSettings_kpaqk")
 [node name="HSeparator" type="HSeparator" parent="Main Menu/VBoxContainer" unique_id=348842752]
 layout_mode = 2
 
+[node name="Button" type="Button" parent="Main Menu/VBoxContainer" unique_id=745586055]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "continue"
+
 [node name="Level Select" type="Button" parent="Main Menu/VBoxContainer" unique_id=1304867966 node_paths=PackedStringArray("menu", "levelselect")]
 custom_minimum_size = Vector2(250, 0)
 custom_maximum_size = Vector2(250, -1)

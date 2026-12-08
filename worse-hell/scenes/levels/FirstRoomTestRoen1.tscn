@@ -259,13 +259,23 @@ deceleration = 750
 
 [node name="menu" parent="player" unique_id=51358746 instance=ExtResource("4_48smr")]
 visible = false
-offset_left = 1.6949158
-offset_right = 1.6949158
-scale = Vector2(0.4, 0.4)
+z_index = 100
+offset_left = -10.593217
+offset_top = -1.415095
+offset_right = -10.593217
+offset_bottom = -1.415095
+scale = Vector2(0.25, 0.25)
 offset_transform_enabled = false
 
 [node name="world_inventory" parent="player" unique_id=1015279491 instance=ExtResource("5_ox3rx")]
 visible = false
+top_level = false
+clip_children = 1
+offset_left = -5.5084724
+offset_top = -15.09434
+offset_right = 94.49153
+offset_bottom = 84.90566
+scale = Vector2(0.3, 0.3)
 
 [node name="test_enemy" parent="." unique_id=442742012 groups=["Persist"] instance=ExtResource("5_c3biy")]
 position = Vector2(83.999954, -32.000004)
