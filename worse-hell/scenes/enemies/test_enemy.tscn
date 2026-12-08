@@ -17,15 +17,19 @@ motion_mode = 1
 script = ExtResource("1_pnhpx")
 enemies = [{
 "attack": 4,
+"health": 15,
 "name": "jimbo",
-"speed": 2
+"speed": 2,
+"sprite": "res://sprites/misc/placehold.png"
 }, {
 "attack": 2,
+"health": 7,
 "name": "jombo",
 "speed": 10,
 "sprite": "res://sprites/misc/placehold.png"
 }, {
 "attack": 1,
+"health": 10,
 "name": "jambo",
 "speed": 1,
 "sprite": "res://sprites/misc/placehold.png"

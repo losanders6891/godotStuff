@@ -7,6 +7,15 @@ func _process(_delta: float) -> void:
 			#sets the battle scene stats and then starts the battle. be sure to add any variables to the enemy stats global as well
 			EnemyStats.enemies = get_parent().enemies
 			BattleFuncs._turn_order()
+			BattleFuncs.battlestate = "battlestart"
+			var tempvar = "You have encountered "
+			for i in range(EnemyStats.enemies):
+				if i < EnemyStats.enemies.size() - 1:
+					tempvar = tempvar + (EnemyStats.enemies[i].name + ", ")
+				else:
+					tempvar = tempvar + (EnemyStats.enemies[i].name + ".")
+			BattleLogue.currentText = tempvar
+			BattleFuncs.currentturn = 0
 			get_parent().is_alive = false
 			
 			#causes strange errpr where node paths are wrong

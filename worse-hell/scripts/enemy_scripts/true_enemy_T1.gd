@@ -9,6 +9,7 @@ class_name EnemyOverworld extends CharacterBody2D
 #SPEED IS INT
 #NAME IS STRING
 #SPRITE IS path name?
+#HEALTH IS INT
 @export_category("battle stats")
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var ray2player: RayCast2D = $EyeSight

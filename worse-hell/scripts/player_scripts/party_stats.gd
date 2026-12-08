@@ -6,17 +6,6 @@ var party = [ #hp, spd, mp, atk, #mananame, name, abilities/spells
 	PartyMember.create(8, 4, 15, 2, "Mana", "Louie", []),
 	PartyMember.create(20, 3, 7, 5, "Resolve", "Rhett", [])
 ]
-
-var mainCharacterStats = {
-	"Level" : 1,
-	"Health" : 10,
-	"MaxHealth": 10,
-}
-var mainCharacterAttacks = {
-	"punch": 2 ,
-	"kick": 0
-}
-
 # target 0 = self, target 1 = enemy
 var item_pos = 4
 var playerInventory = [

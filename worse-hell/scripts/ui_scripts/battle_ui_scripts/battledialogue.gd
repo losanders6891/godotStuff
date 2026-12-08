@@ -4,7 +4,7 @@ static var currentText;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	currentText = "You have encountered a "# + EnemyStats.enemyOneStats["Name"] + "!"
+	currentText = "if you can read this the code's broken"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
