@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func _button_pressed():
 	if is_paused == true:
-		get_parent().get_parent().get_parent().visible = false
+		get_parent().get_parent().get_parent().get_parent().visible = false
 		get_tree().paused = false
 	
 func pause(a: bool):

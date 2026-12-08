@@ -68,6 +68,11 @@ position = Vector2(2, 2)
 [node name="SearchDirectionTime" type="Timer" parent="." unique_id=1259941715]
 autostart = true
 
+[node name="DepthPerception" type="RayCast2D" parent="." unique_id=164192166]
+position = Vector2(2, 2)
+target_position = Vector2(-4, 0)
+collision_mask = 4
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="timeout" from="SearchDirectionTime" to="." method="_on_search_direction_time_timeout"]
