@@ -70,15 +70,26 @@ func _physics_process(_delta: float) -> void:
 	#if EnemyStats.enemyOneStats["Health"] <= 0:
 		
 func moveRandom(delta):
+	var depth_Ray = 25
+	$DepthPerception.target_position = to_local(global_position + direction * depth_Ray)
+	$DepthPerception.force_raycast_update()
 	if $DepthPerception.is_colliding():
 		var collider = $DepthPerception.get_collider()
 		if collider is StaticBody2D :
 			var turnThyAngles = [PI / 2, -PI / 2]
 			direction = direction.rotated(decideTime(turnThyAngles)).round()
 			$DepthPerception.force_raycast_update()
+			
+			$DepthPerception.target_position = to_local(global_position + direction * depth_Ray)
+			$DepthPerception.force_raycast_update()
+			if $DepthPerception.is_colliding():
+				direction = -direction # Turn 180 degrees if both sides/front are blocked
+	#velocity = direction * speed
+	#var TargetEAngle = direction.angle() - PI
+	#rotation = rotate_toward(rotation, TargetEAngle, roSpeed * delta)
 		
 	if !seePlayer:
-		velocity = direction * speed
+		velocity = direction * speed  
 		var TargetEAngle = direction.angle() - PI
 		rotation = rotate_toward(rotation, TargetEAngle, roSpeed * delta)
 			#elif direction == decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN]):

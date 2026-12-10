@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c0lwcbnuyiu1p"]
+
+[ext_resource type="Script" uid="uid://wqo7yvek4rgv" path="res://scenes/npcSceneFolder/npcT1.gd" id="1_cumsm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0i1x4"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_au18s"]
+radius = 12.0
+
+[node name="NPCType1" type="CharacterBody2D" unique_id=1793012400]
+script = ExtResource("1_cumsm")
+
+[node name="NPCT1Bones" type="CollisionShape2D" parent="." unique_id=1843529535]
+position = Vector2(4, -4)
+shape = SubResource("CircleShape2D_0i1x4")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=114029317]
+position = Vector2(-8, -8)
+polygon = PackedVector2Array(8, 0, 16, 0, 16, 8, 8, 8)
+
+[node name="ChatNPC1Area" type="Area2D" parent="." unique_id=124520133]
+
+[node name="ColliderNPC1" type="CollisionShape2D" parent="ChatNPC1Area" unique_id=161212007]
+position = Vector2(4, -4)
+shape = SubResource("CircleShape2D_au18s")
+
+[node name="Timer" type="Timer" parent="." unique_id=467426453]
+autostart = true
