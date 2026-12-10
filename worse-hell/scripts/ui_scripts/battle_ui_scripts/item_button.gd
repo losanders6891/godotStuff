@@ -24,8 +24,7 @@ func _button_pressed():
 				i["pos"] -= 1
 				print(i["pos"])
 		queue_free()
-		BattleFuncs._is_dead();
+		BattleFuncs._enemy_is_dead()
 		await(BattleFuncs._enemy_turn())
-		BattleFuncs._is_dead();
 	elif overworld == true && is_paused == true:
 		print("pressed")
