@@ -9,7 +9,7 @@ var className: String;
 var charName: String;
 var abilities: Array;
 
-var exp = 0;
+var xp = 0;
 var level = 1;
 var expToNextLevel = 100;
 var currentHP: int;

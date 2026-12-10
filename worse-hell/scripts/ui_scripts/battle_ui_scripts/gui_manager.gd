@@ -8,7 +8,7 @@ static var invVis = false
 static var battleOptionsVis = true
 static var attackOptionsVis = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	invGUI.visible = invVis
 	battleOptionsGUI.visible = battleOptionsVis
 	attackOptionsGUI.visible = attackOptionsVis
