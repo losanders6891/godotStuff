@@ -7,5 +7,5 @@ func _ready() -> void:
 	currentText = "if you can read this the code's broken"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	text = currentText;
