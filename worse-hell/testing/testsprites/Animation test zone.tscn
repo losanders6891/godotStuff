@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://dlrum2uav6lew"]
 
-[ext_resource type="Texture2D" uid="uid://cmaslmgo68mhk" path="res://sprites/Spritesheets/Player Spritesheets/ZANESPRITE.png" id="1_eyb2e"]
+[ext_resource type="Texture2D" uid="uid://bc1vfl840h5mm" path="res://sprites/Spritesheets/Player Spritesheets/ZANESPRITE.png" id="1_eyb2e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyb2e"]
+atlas = ExtResource("1_eyb2e")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeca1"]
+atlas = ExtResource("1_eyb2e")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5t51"]
+atlas = ExtResource("1_eyb2e")
+region = Rect2(32, 32, 16, 16)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yeca1"]
 load_path = "res://.godot/imported/ZANESPRITE.png-98c3b70fd47688c2fed5a6df549b10bd.ctex"
@@ -9,28 +21,48 @@ load_path = "res://.godot/imported/ZANESPRITE.png-98c3b70fd47688c2fed5a6df549b10
 atlas = SubResource("CompressedTexture2D_yeca1")
 region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j5t51"]
-atlas = SubResource("CompressedTexture2D_yeca1")
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf4ua"]
+atlas = ExtResource("1_eyb2e")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k60or"]
+load_path = "res://.godot/imported/ZANESPRITE.png-98c3b70fd47688c2fed5a6df549b10bd.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_erwjd"]
-atlas = ExtResource("1_eyb2e")
+atlas = SubResource("CompressedTexture2D_k60or")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rpall"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8prhv")
+"texture": SubResource("AtlasTexture_eyb2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yeca1")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j5t51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yeca1")
+}],
+"loop": 1,
+"name": &"Walk back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8prhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yf4ua")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_erwjd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_j5t51")
+"texture": SubResource("AtlasTexture_yf4ua")
 }],
 "loop": 1,
 "name": &"Walk front",
@@ -38,7 +70,12 @@ animations = [{
 }, {
 "frames": [],
 "loop": 1,
-"name": &"default",
+"name": &"Walk left",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Walk right",
 "speed": 5.0
 }]
 
@@ -46,5 +83,5 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=254584909]
 sprite_frames = SubResource("SpriteFrames_rpall")
-animation = &"Walk front"
-frame_progress = 0.17691736
+animation = &"Walk back"
+frame_progress = 0.44141978
