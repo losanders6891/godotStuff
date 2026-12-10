@@ -12,8 +12,3 @@ func _ready() -> void:
 			item.owner = get_tree().edited_scene_root;
 			item.properties = i
 		
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
