@@ -1,15 +1,13 @@
 extends Button
 
-var properties
 var is_paused = true
-var overworld = false
+var properties
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pressed.connect(_button_pressed)
 	print("created")
 
 func _button_pressed():
-	if is_paused == true && overworld == false:
 		print(properties["damage"])
 		if properties["target"] == 0:
 			PartyStats.mainCharacterStats["Health"] += properties["damage"]
@@ -26,5 +24,6 @@ func _button_pressed():
 		queue_free()
 		BattleFuncs._enemy_is_dead()
 		await(BattleFuncs._enemy_turn())
-	elif overworld == true && is_paused == true:
-		print("pressed")
+
+func pause(a:bool):
+	is_paused = a

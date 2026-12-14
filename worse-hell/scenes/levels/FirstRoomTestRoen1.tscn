@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://dmkhet6bq5c4y" path="res://scripts/level_scripts/level_init.gd" id="1_48smr"]
 [ext_resource type="PackedScene" uid="uid://cdgxxowwpxg47" path="res://scenes/overworldscenes/player.tscn" id="1_c3biy"]
 [ext_resource type="Texture2D" uid="uid://uys1volfo3kp" path="res://sprites/Spritesheets/pixil-frame-0 (2).png" id="3_c3biy"]
-[ext_resource type="PackedScene" uid="uid://c3fbxpbi35lj5" path="res://scenes/uiscenes/pause_menu.tscn" id="4_48smr"]
+[ext_resource type="PackedScene" uid="uid://c8inmsukcbdm" path="res://scenes/uiscenes/unified_menu.tscn" id="4_48smr"]
 [ext_resource type="PackedScene" uid="uid://x84ky6xdh74v" path="res://scenes/enemies/test_enemy.tscn" id="5_c3biy"]
-[ext_resource type="PackedScene" uid="uid://dgg8pbh1jkyat" path="res://scenes/uiscenes/world_inventory.tscn" id="5_ox3rx"]
 [ext_resource type="Script" uid="uid://dt6gdq7o67idr" path="res://scripts/level_scripts/mandellroom/mandoor.gd" id="7_ox3rx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_48smr"]
@@ -249,7 +248,7 @@ tile_map_data = PackedByteArray("AAD4////AgAFAAUAAAD5////AgAFAAUAAAD6////AgAFAAU
 tile_set = SubResource("TileSet_2i324")
 
 [node name="player" parent="." unique_id=1569428923 groups=["Persist", "Player"] instance=ExtResource("1_c3biy")]
-position = Vector2(-104.00001, 24.000002)
+position = Vector2(-85, 30.000015)
 scale = Vector2(4.720001, 4.24)
 camera_zoom_y = 4.0
 camera_zoom_x = 4.0
@@ -257,24 +256,12 @@ movespeed = 164
 acceleration = 800
 deceleration = 750
 
-[node name="menu" parent="player" unique_id=51358746 instance=ExtResource("4_48smr")]
+[node name="unified_menu" parent="player" unique_id=1049075043 instance=ExtResource("4_48smr")]
 visible = false
-z_index = 100
-offset_left = -10.593217
-offset_top = -1.415095
-offset_right = -10.593217
-offset_bottom = -1.415095
-scale = Vector2(0.25, 0.25)
-offset_transform_enabled = false
-
-[node name="world_inventory" parent="player" unique_id=1015279491 instance=ExtResource("5_ox3rx")]
-visible = false
-top_level = false
-clip_children = 1
-offset_left = -5.5084724
-offset_top = -15.09434
-offset_right = 94.49153
-offset_bottom = 84.90566
+offset_left = -26.271177
+offset_top = -14.858494
+offset_right = -26.271177
+offset_bottom = -14.858494
 scale = Vector2(0.3, 0.3)
 
 [node name="test_enemy" parent="." unique_id=442742012 groups=["Persist"] instance=ExtResource("5_c3biy")]
@@ -282,6 +269,7 @@ position = Vector2(83.999954, -32.000004)
 scale = Vector2(5, 5)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=917850039]
+visible = false
 script = ExtResource("7_ox3rx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1458243528]
