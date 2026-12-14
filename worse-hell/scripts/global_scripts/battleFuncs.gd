@@ -1,10 +1,10 @@
 class_name BattleFuncs extends Node
 
 static var battlestate = "playerturn"
-static var attacktarget: int
+static var attacktarget = -1
 static var playerturn: int #player turn is the position of the character in the "party" array, not in the turn order.
 static var enemyturn: int #same logic as playerturn but enemy
-static var currentturn
+static var currentturn = 0
 static var turnorder: Array
 static var playertarget: int
 
@@ -36,6 +36,11 @@ static func _enemy_turn() -> void:
 	
 	
 static func _enemy_is_dead():
+	for i in range(EnemyStats.enemies.size()):
+		if EnemyStats.enemies[i]["health"] <= 0:
+			await Engine.get_main_loop().create_timer(0.5).timeout
+			BattleLogue.currentText = EnemyStats.enemies[enemyturn]["name"] + " was defeated!"
+			await Engine.get_main_loop().create_timer(0.5).timeout
 	if EnemyStats.enemies.size() == 0:
 		print("enemy died")
 		BattleGlobals.win()
