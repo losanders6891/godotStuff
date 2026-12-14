@@ -7,10 +7,5 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("inventory"):
-		if visible == false:
-			visible = true
-		elif visible == true:
-			visible = false
-		get_tree().paused = !get_tree().paused
+func _process(delta: float) -> void:
+	pass

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c8inmsukcbdm"]
+
+[ext_resource type="PackedScene" uid="uid://c3fbxpbi35lj5" path="res://scenes/uiscenes/pause_menu.tscn" id="1_tvhde"]
+[ext_resource type="Script" uid="uid://bgd8v81ti6fs5" path="res://scripts/ui_scripts/menu_ui_scripts/pause_menu.gd" id="1_ucse4"]
+[ext_resource type="PackedScene" uid="uid://dgg8pbh1jkyat" path="res://scenes/uiscenes/world_inventory.tscn" id="3_ucse4"]
+
+[node name="unified_menu" type="Control" unique_id=1049075043]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ucse4")
+
+[node name="menu" parent="." unique_id=51358746 instance=ExtResource("1_tvhde")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(1, 1)
+script = null
+
+[node name="Control" parent="menu" unique_id=522033681 instance=ExtResource("3_ucse4")]
+layout_mode = 1
+offset_left = 71.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 1.0
