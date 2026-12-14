@@ -92,8 +92,7 @@ func moveRandom(delta):
 		velocity = direction * speed  
 		var TargetEAngle = direction.angle() - PI
 		rotation = rotate_toward(rotation, TargetEAngle, roSpeed * delta)
-			#elif direction == decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN]):
-				#direction = decideTime(Vector2.RIGHT)
+
 	#else :
 		#velocity = Vector2.ZERO
 	#move_and_slide()
