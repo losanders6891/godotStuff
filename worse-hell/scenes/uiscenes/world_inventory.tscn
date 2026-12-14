@@ -20,8 +20,15 @@ process_mode = 3
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="HFlowContainer" type="HFlowContainer" parent="PanelContainer/ScrollContainer" unique_id=1573676686]
-process_mode = 3
-custom_minimum_size = Vector2(200, 100)
+[node name="ItemList" type="ItemList" parent="PanelContainer/ScrollContainer" unique_id=249963913]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+theme_override_font_sizes/font_size = 1
+select_mode = 1
+allow_reselect = true
+allow_rmb_select = true
+text_overrun_behavior = 2
+max_columns = 5
+icon_mode = 0
+fixed_icon_size = Vector2i(30, 30)
 script = ExtResource("2_ta7uq")

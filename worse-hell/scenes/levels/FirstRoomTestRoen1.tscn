@@ -257,10 +257,10 @@ acceleration = 800
 deceleration = 750
 
 [node name="unified_menu" parent="player" unique_id=1049075043 instance=ExtResource("4_48smr")]
-visible = false
-offset_left = -26.271177
+z_index = 100
+offset_left = -28.813547
 offset_top = -14.858494
-offset_right = -26.271177
+offset_right = -20.338984
 offset_bottom = -14.858494
 scale = Vector2(0.3, 0.3)
 
