@@ -32,3 +32,5 @@ max_columns = 5
 icon_mode = 0
 fixed_icon_size = Vector2i(30, 30)
 script = ExtResource("2_ta7uq")
+
+[connection signal="item_clicked" from="PanelContainer/ScrollContainer/ItemList" to="PanelContainer/ScrollContainer/ItemList" method="_on_item_clicked"]
