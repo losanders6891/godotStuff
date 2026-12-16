@@ -1,6 +1,6 @@
 class_name BattleLogue extends Label
 
-static var currentText;
+static var currentText: String;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -17,7 +17,8 @@ func _basic_attack():
 	BattleLogue.currentText = "Click on the enemy thou wishes to attack."
 	await(stupidsignalihategodot)
 	EnemyStats.enemies[BattleFuncs.attacktarget]["health"] -= PartyStats.party[BattleFuncs.playerturn].attack
-	BattleLogue.currentText = str(PartyStats.party[BattleFuncs.playerturn].charName) + " dealt " + str(PartyStats.party[BattleFuncs.playerturn].attack) + " damage."
+	BattleLogue.currentText = PartyStats.party[BattleFuncs.playerturn].charName + " dealt " + str(PartyStats.party[BattleFuncs.playerturn].attack) + " damage to the " + EnemyStats.enemies[BattleFuncs.attacktarget]["name"]
+	BattleFuncs.attacktarget = -1
 	BattleFuncs._enemy_is_dead();
 	BattleFuncs._next_turn();
 			

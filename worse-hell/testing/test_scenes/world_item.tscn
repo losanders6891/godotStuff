@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c1m0cf31xb6hw"]
+
+[node name="PopupMenu" type="PopupMenu" unique_id=382105120]
+oversampling_override = 1.0
+visible = true

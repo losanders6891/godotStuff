@@ -23,7 +23,7 @@ var seePlayer:bool = false
 var lookPlayer:bool = false
 var player = null
 var xpAmount: float = 4.0
-##note: this is hard coded right now, you may have to manually change it
+##DANGER: this is hard coded right now, you may have to manually change it
 @export_category("neccessary info")
 @export var battle_Scene:PackedScene = preload("res://scenes/battlescenes/battle.tscn")
 @export var current_scene: PackedScene = preload("res://scenes/levels/demoLevel.tscn")
@@ -92,8 +92,7 @@ func moveRandom(delta):
 		velocity = direction * speed  
 		var TargetEAngle = direction.angle() - PI
 		rotation = rotate_toward(rotation, TargetEAngle, roSpeed * delta)
-			#elif direction == decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN]):
-				#direction = decideTime(Vector2.RIGHT)
+
 	#else :
 		#velocity = Vector2.ZERO
 	#move_and_slide()
