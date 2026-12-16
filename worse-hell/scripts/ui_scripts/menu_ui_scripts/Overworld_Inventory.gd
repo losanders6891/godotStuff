@@ -17,7 +17,7 @@ func update():
 			var idx = add_item(i["name"],preload("res://sprites/misc/icon.svg"),true)
 			set_item_text(idx,"")
 			set_item_tooltip(idx,i["name"])
-			item_clicked.connect(displayMenu())
+			#item_clicked.connect(displayMenu)
 			current_inv.append(i)
 	for x in range(current_inv.size()):
 		if current_inv[x] not in PartyStats.playerInventory:
