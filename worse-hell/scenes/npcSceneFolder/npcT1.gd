@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const speed = 25
+const maxRange = 100.0
 var stateOfBeing = idle1
 var beWalking = true
 var beTalking = false
@@ -20,35 +21,49 @@ func _ready() -> void:
 	startForm = position
 
 func _process(delta):
-	#if stateOfBeing == 0 || stateOfBeing == 0: 
+	if stateOfBeing == 0 || stateOfBeing == 0: 
+		pass
 		#animation 6:30
-	#elif stateOfBeing == 2 and !beTalking:
+	elif stateOfBeing == 2 and !beTalking:
+		pass
 		#animation 7:00
-	#if beWalking:
+	if beWalking:
 		match stateOfBeing:
 			idle1:
 				pass
 			NEWdir1:
 				dirNPC = chooseTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
-			#moving1:
-				 #moveNPC(delta)
-				
+			moving1:
+				moveNPC(delta)
+
+	if Input.is_action_just_pressed("interact") and doesPlayerWantToTalk:
+		print("Bwah bwah bwah bwah.")
+		beWalking = false
+		beTalking = true
+		#Animation
+		
 func chooseTime(array):
 	array.shuffle()
 	return array.front()
 	
-#func moveNPC(delta):
-	#if !isTalking:
-		#position += dir + speed * delta
+func moveNPC(delta):
+	if beTalking == false:
+		var nextPost = position + dirNPC * speed * delta
+		if nextPost.distance_to(startForm) > maxRange:
+			dirNPC = position.direction_to(startForm)
+		position += dirNPC * speed * delta
 		
 
-func _on_chat_npc_1_area_area_entered(body):
+func _on_chat_npc_1_area_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		player = body
 		doesPlayerWantToTalk = true
 	#13:13
 	
-func _on_chat_npc_1_area_area_exited(body):
-	$Timer.wait_time = chooseTime([0.5, 1, 1.5])
-	stateOfBeing = chooseTime([idle1, NEWdir1, moving1])
+func _on_chat_npc_1_area_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		doesPlayerWantToTalk = false
 	
+func _on_timer_timeout() -> void:
+	$Timer.wait_time = chooseTime([0.5, 1, 1.5])
+	stateOfBeing = chooseTime([idle1, NEWdir1, moving1])	
