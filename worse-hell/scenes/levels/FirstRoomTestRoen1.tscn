@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://uys1volfo3kp" path="res://sprites/Spritesheets/pixil-frame-0 (2).png" id="3_c3biy"]
 [ext_resource type="PackedScene" uid="uid://c8inmsukcbdm" path="res://scenes/uiscenes/unified_menu.tscn" id="4_48smr"]
 [ext_resource type="PackedScene" uid="uid://x84ky6xdh74v" path="res://scenes/enemies/test_enemy.tscn" id="5_c3biy"]
+[ext_resource type="PackedScene" uid="uid://c0lwcbnuyiu1p" path="res://scenes/npcSceneFolder/npc_type_1.tscn" id="7_1uiyt"]
 [ext_resource type="Script" uid="uid://dt6gdq7o67idr" path="res://scripts/level_scripts/mandellroom/mandoor.gd" id="7_ox3rx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_48smr"]
@@ -299,6 +300,9 @@ polygon = PackedVector2Array(-152, -56, -152, 64, 144, 64, 144, -56, -152, -56, 
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FreeRoamEnemyBorder" unique_id=1918555588]
 polygon = PackedVector2Array(-152, -24, -40, -24, -40, 8, -152, 8)
+
+[node name="NPCType1" parent="." unique_id=1793012400 instance=ExtResource("7_1uiyt")]
+position = Vector2(-16, 168)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

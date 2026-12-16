@@ -32,3 +32,6 @@ autostart = true
 
 [connection signal="area_entered" from="ChatNPC1Area" to="." method="_on_chat_npc_1_area_area_entered"]
 [connection signal="area_exited" from="ChatNPC1Area" to="." method="_on_chat_npc_1_area_area_exited"]
+[connection signal="body_entered" from="ChatNPC1Area" to="." method="_on_chat_npc_1_area_body_entered"]
+[connection signal="body_exited" from="ChatNPC1Area" to="." method="_on_chat_npc_1_area_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

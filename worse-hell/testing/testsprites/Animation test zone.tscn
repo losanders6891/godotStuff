@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dlrum2uav6lew"]
 
 [ext_resource type="Texture2D" uid="uid://bc1vfl840h5mm" path="res://sprites/Spritesheets/Player Spritesheets/ZANESPRITE.png" id="1_eyb2e"]
+[ext_resource type="Texture2D" uid="uid://70qcd5xfxg8g" path="res://sprites/Spritesheets/Player Spritesheets/RhettSprite.png" id="2_yeca1"]
+[ext_resource type="Texture2D" uid="uid://0g0t127ng8ik" path="res://sprites/Spritesheets/Player Spritesheets/RoenOverworldSpritesheetAlpha.png" id="3_8prhv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eyb2e"]
 atlas = ExtResource("1_eyb2e")
@@ -79,9 +81,219 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_k60or"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4i7e"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vve54"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wgl5"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxx5m"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_empsa"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02mmn"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(16, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp2r5"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itl71"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is58v"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_br84x"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htaca"]
+atlas = ExtResource("2_yeca1")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_owrna"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k60or")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4i7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vve54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4i7e")
+}],
+"loop": 1,
+"name": &"Walk back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wgl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxx5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_empsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxx5m")
+}],
+"loop": 1,
+"name": &"Walk front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02mmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp2r5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itl71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp2r5")
+}],
+"loop": 1,
+"name": &"Walk left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_is58v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_br84x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htaca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_br84x")
+}],
+"loop": 1,
+"name": &"Walk right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4cdc"]
+atlas = ExtResource("3_8prhv")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uab8s"]
+atlas = ExtResource("3_8prhv")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kjrp"]
+atlas = ExtResource("3_8prhv")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i76vt"]
+atlas = ExtResource("3_8prhv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68dbi"]
+atlas = ExtResource("3_8prhv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxfsp"]
+atlas = ExtResource("3_8prhv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wpacn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4cdc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uab8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kjrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uab8s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i76vt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68dbi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxfsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68dbi")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
 [node name="AnimationTestZone" type="Node2D" unique_id=1890409160]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=254584909]
+position = Vector2(-76, 29)
 sprite_frames = SubResource("SpriteFrames_rpall")
 animation = &"Walk back"
-frame_progress = 0.44141978
+frame_progress = 0.62391675
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=335323804]
+position = Vector2(-37, 1)
+sprite_frames = SubResource("SpriteFrames_owrna")
+animation = &"Walk right"
+frame_progress = 0.019585086
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="AnimatedSprite2D2" unique_id=668894677]
+position = Vector2(-19, 2)
+sprite_frames = SubResource("SpriteFrames_owrna")
+animation = &"Walk front"
+frame_progress = 0.58933246
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="AnimatedSprite2D2/AnimatedSprite2D2" unique_id=1037318062]
+position = Vector2(-20, 7)
+sprite_frames = SubResource("SpriteFrames_owrna")
+animation = &"Walk back"
+frame_progress = 0.5600548
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=387543114]
+position = Vector2(-92, 8)
+sprite_frames = SubResource("SpriteFrames_owrna")
+animation = &"Walk left"
+frame_progress = 0.8153363
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="." unique_id=1246193821]
+position = Vector2(-76, -8)
+sprite_frames = SubResource("SpriteFrames_wpacn")
+animation = &"new_animation"
