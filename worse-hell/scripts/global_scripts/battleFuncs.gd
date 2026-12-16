@@ -14,9 +14,9 @@ static func _start_battle():
 	var tempvar = "You have encountered "
 	for i in range(EnemyStats.enemies.size()):
 		if i < EnemyStats.enemies.size() - 1:
-			tempvar = tempvar + (EnemyStats.enemies[i].name + ", ")
+			tempvar = tempvar + (EnemyStats.enemies[i].ename + ", ")
 		else:
-			tempvar = tempvar + (EnemyStats.enemies[i].name + ".")
+			tempvar = tempvar + (EnemyStats.enemies[i].ename + ".")
 	BattleLogue.currentText = tempvar
 	currentturn = 0
 
@@ -28,21 +28,24 @@ static func _enemy_turn() -> void:
 	playertarget = randi_range(0, PartyStats.party.size() - 1);
 	while PartyStats.party[playertarget].currentHP <= 0:
 		playertarget = randi_range(0, PartyStats.party.size());
-	BattleLogue.currentText = EnemyStats.enemies[enemyturn]["name"] + " attacks!"
+	BattleLogue.currentText = EnemyStats.enemies[enemyturn].ename + " attacks!"
 	await Engine.get_main_loop().create_timer(0.5).timeout
-	PartyStats.party[playertarget].currentHP-= EnemyStats.enemies[enemyturn]["attack"]
-	BattleLogue.currentText = "it dealt " + str(EnemyStats.enemies[enemyturn]["attack"]) + " damage to " + PartyStats.party[playertarget].charName + "."
+	PartyStats.party[playertarget].currentHP -= EnemyStats.enemies[enemyturn].attack
+	BattleLogue.currentText = "it dealt " + str(EnemyStats.enemies[enemyturn].ename) + " damage to " + PartyStats.party[playertarget].charName + "."
 	_next_turn()
 	
 	
 static func _enemy_is_dead():
+	var battleover = true
 	for i in range(EnemyStats.enemies.size()):
-		if EnemyStats.enemies[i]["health"] <= 0:
-			await Engine.get_main_loop().create_timer(0.5).timeout
-			BattleLogue.currentText = EnemyStats.enemies[enemyturn]["name"] + " was defeated!"
-			await Engine.get_main_loop().create_timer(0.5).timeout
-	if EnemyStats.enemies.size() == 0:
-		print("enemy died")
+		if EnemyStats.enemies[i].isdead == false:
+			battleover = false 
+			if EnemyStats.enemies[i].hp <= 0:
+				await Engine.get_main_loop().create_timer(0.5).timeout
+				BattleLogue.currentText = EnemyStats.enemies[enemyturn].ename + " was defeated!"
+				await Engine.get_main_loop().create_timer(0.5).timeout
+	if battleover == true:
+		print("enemies died")
 		BattleGlobals.win()
 
 static func _turn_order():
@@ -56,13 +59,6 @@ static func tOrderSort (a, b):
 	if a is PartyMember:
 		if b is PartyMember:
 			return a.speed > b.speed
-		else:
-			return a.speed > b["speed"]
-	else:
-		if b is PartyMember:
-			return a["speed"] > b.speed
-		else:
-			return a["speed"] > b["speed"]
 			
 static func _player_turn():
 		battlestate = "playerturn"

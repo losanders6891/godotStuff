@@ -15,5 +15,5 @@ func _button_pressed():
 		
 func _process(_delta: float) -> void:
 	if visible == true:
-		if EnemyStats.enemies[enemynum-1]["health"] <= 0:
+		if EnemyStats.enemies[enemynum-1].hp <= 0:
 			visible = false;

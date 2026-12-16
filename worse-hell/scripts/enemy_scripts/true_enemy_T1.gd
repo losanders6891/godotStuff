@@ -14,7 +14,7 @@ class_name EnemyOverworld extends CharacterBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var ray2player: RayCast2D = $EyeSight
 @export var offsetOfCollider:int = 10
-@export var enemies:Array
+@export var enemyprops:Array
 var roSpeed: float = 5.0
 var is_alive = true
 var speed:int = 20
@@ -23,6 +23,7 @@ var seePlayer:bool = false
 var lookPlayer:bool = false
 var player = null
 var xpAmount: float = 4.0
+var enemies: Array
 ##DANGER: this is hard coded right now, you may have to manually change it
 @export_category("neccessary info")
 @export var battle_Scene:PackedScene = preload("res://scenes/battlescenes/battle.tscn")
@@ -37,7 +38,7 @@ func _ready() -> void:
 		position += (player.position - position)/speed
 		
 	direction = decideTime([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
-	
+
 func _process(delta: float) -> void:
 	if get_parent() is PathFollow2D:
 		speed = 20
@@ -107,7 +108,7 @@ func save():
 		"scale_y":scale.y,
 		"rot": rotation,
 		"is_alive" : is_alive,
-		"enemies": enemies
+		"enemyprops": enemyprops
 		}
 	return save_dict
 
