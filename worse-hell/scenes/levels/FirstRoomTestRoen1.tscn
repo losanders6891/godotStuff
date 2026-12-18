@@ -259,10 +259,10 @@ deceleration = 750
 
 [node name="unified_menu" parent="player" unique_id=1049075043 instance=ExtResource("4_48smr")]
 z_index = 100
-offset_left = -26.27118
-offset_top = -14.858495
-offset_right = -17.796616
-offset_bottom = -14.858495
+offset_left = -24.3644
+offset_top = -14.622646
+offset_right = -15.889837
+offset_bottom = -14.622646
 scale = Vector2(0.3, 0.3)
 
 [node name="test_enemy" parent="." unique_id=442742012 groups=["Persist"] instance=ExtResource("5_c3biy")]
