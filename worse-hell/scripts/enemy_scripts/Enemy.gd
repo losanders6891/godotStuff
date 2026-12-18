@@ -11,7 +11,7 @@ var sprite: String
 
 var isdead = false
 
-static func _create(maxHP: int, attack: int, ename: String, sprite, speed: int) -> Enemy:
+static func _create(maxHP: int, attack: int, ename: String, sprite: String, speed: int) -> Enemy:
 	var instance = Enemy.new()
 	
 	instance.maxHP = maxHP
