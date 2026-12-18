@@ -25,13 +25,14 @@ static func _enemy_turn() -> void:
 	BattleGuiManager.attackOptionsVis = false
 	BattleGuiManager.battleOptionsVis = false
 	BattleGuiManager.invVis = false
-	playertarget = randi_range(0, PartyStats.party.size() - 1);
-	while PartyStats.party[playertarget].currentHP <= 0:
-		playertarget = randi_range(0, PartyStats.party.size());
-	BattleLogue.currentText = EnemyStats.enemies[enemyturn].ename + " attacks!"
-	await Engine.get_main_loop().create_timer(0.5).timeout
-	PartyStats.party[playertarget].currentHP -= EnemyStats.enemies[enemyturn].attack
-	BattleLogue.currentText = "it dealt " + str(EnemyStats.enemies[enemyturn].ename) + " damage to " + PartyStats.party[playertarget].charName + "."
+	if EnemyStats.enemies[enemyturn].isdead == false:
+		playertarget = randi_range(0, PartyStats.party.size() - 1);
+		while PartyStats.party[playertarget].currentHP <= 0:
+			playertarget = randi_range(0, PartyStats.party.size());
+		BattleLogue.currentText = EnemyStats.enemies[enemyturn].ename + " attacks!"
+		await Engine.get_main_loop().create_timer(0.5).timeout
+		PartyStats.party[playertarget].currentHP -= EnemyStats.enemies[enemyturn].attack
+		BattleLogue.currentText = "it dealt " + str(EnemyStats.enemies[enemyturn].attack) + " damage to " + PartyStats.party[playertarget].charName + "."
 	_next_turn()
 	
 	
@@ -42,7 +43,8 @@ static func _enemy_is_dead():
 			battleover = false 
 			if EnemyStats.enemies[i].hp <= 0:
 				await Engine.get_main_loop().create_timer(0.5).timeout
-				BattleLogue.currentText = EnemyStats.enemies[enemyturn].ename + " was defeated!"
+				BattleLogue.currentText = EnemyStats.enemies[i].ename + " was defeated!"
+				EnemyStats.enemies[i].isdead = true
 				await Engine.get_main_loop().create_timer(0.5).timeout
 	if battleover == true:
 		print("enemies died")
