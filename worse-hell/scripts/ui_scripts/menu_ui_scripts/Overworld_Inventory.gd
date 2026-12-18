@@ -11,6 +11,7 @@ func sort():
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("menu") or Input.is_action_just_pressed("inventory"):
 		update()
+		
 	
 
 func update():
@@ -25,6 +26,7 @@ func update():
 		if current_inv[x] not in PartyStats.playerInventory:
 			current_inv.remove_at(x)
 			remove_item(x)
+			
 func _on_item_clicked(index: int, _at_position: Vector2, mouse_button_index: int) -> void:
 	for i in get_children():
 		remove_child(i)

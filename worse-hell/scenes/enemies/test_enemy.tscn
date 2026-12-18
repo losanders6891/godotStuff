@@ -20,19 +20,19 @@ enemyprops = [{
 "health": 10,
 "name": "jimbo",
 "speed": 2,
-"sprite": "placeholder"
+"sprite": "res://sprites/misc/placehold.png"
 }, {
 "attack": 3,
 "health": 10,
 "name": "jambo",
 "speed": 15,
-"sprite": "placeholder"
+"sprite": "res://sprites/misc/images.png"
 }, {
 "attack": 4,
 "health": 7,
 "name": "jembo",
 "speed": 1,
-"sprite": "placeholder"
+"sprite": "res://sprites/misc/Digital_Reproduction_of_the_Know-Nothing_Party_Flag.png"
 }]
 
 [node name="Sight" type="RayCast2D" parent="." unique_id=1144415551]

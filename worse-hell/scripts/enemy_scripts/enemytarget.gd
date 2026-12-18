@@ -1,6 +1,7 @@
 extends TextureButton
 
 @export var enemynum: int
+var enemy = EnemyStats.enemies[enemynum]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,6 +9,8 @@ func _ready() -> void:
 		visible = false
 	BattleFuncs.attacktarget = -1
 	pressed.connect(_button_pressed)
+	self.texture_normal = load(enemy.sprite)
+	custom_minimum_size = Vector2(125,150)
 
 func _button_pressed():
 	if BattleFuncs.battlestate == "targetting":
@@ -15,5 +18,5 @@ func _button_pressed():
 		
 func _process(_delta: float) -> void:
 	if visible == true:
-		if EnemyStats.enemies[enemynum-1].hp <= 0:
+		if EnemyStats.enemies[enemynum].hp <= 0:
 			visible = false;
