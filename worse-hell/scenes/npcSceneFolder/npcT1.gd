@@ -50,19 +50,27 @@ func moveNPC(delta):
 	if beTalking == false:
 		var nextPost = position + dirNPC * speed * delta
 		if nextPost.distance_to(startForm) > maxRange:
+			position = startForm + startForm.direction_to(position) * maxRange
 			dirNPC = position.direction_to(startForm)
-		position += dirNPC * speed * delta
-		
+			stateOfBeing = 1
+			$Timer.start(1.0)
+		else:
+			position = nextPost
+		#position += dirNPC * speed * delta
 
 func _on_chat_npc_1_area_body_entered(body: Node2D) -> void:
-	if body.has_method("player"):
-		player = body
-		doesPlayerWantToTalk = true
+	player = body
+	doesPlayerWantToTalk = true
+	beWalking = false
+	stateOfBeing = idle1
+	$Timer.stop()
 	#13:13
 	
 func _on_chat_npc_1_area_body_exited(body: Node2D) -> void:
-	if body.has_method("player"):
-		doesPlayerWantToTalk = false
+	doesPlayerWantToTalk = false
+	beTalking = false
+	beWalking = true
+	$Timer.start()
 	
 func _on_timer_timeout() -> void:
 	$Timer.wait_time = chooseTime([0.5, 1, 1.5])
